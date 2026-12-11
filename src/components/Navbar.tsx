@@ -1,33 +1,34 @@
-import React from 'react';
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
+import { useState } from 'react';
+import { FiGithub, FiMenu, FiX } from 'react-icons/fi';
+
+const links = [
+  ['About', '#about'],
+  ['Skills', '#skills'],
+  ['Projects', '#projects'],
+  ['Contact', '#contact'],
+];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
   return (
-    <nav>
-      <div className="nav-container">
-        <div className="logo">Profile</div>
-        <div className="nav-links">
-          <a href="#profile">Home</a>
-          <a href="#about">About Me</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contacts</a>
-        </div>
-        <div className="social-icons">
-          <a href="https://www.facebook.com/profile.php?id=100009608506374" target="_blank" rel="noreferrer" title="Facebook">
-            <FaFacebookF />
-          </a>
-          <a href="https://www.instagram.com/alex_palisungan" target="_blank" rel="noreferrer" title="Instagram">
-            <FaInstagram />
-          </a>
-          <a href="https://www.linkedin.com/in/alex-palisungan-3098a8314/" target="_blank" rel="noreferrer" title="LinkedIn">
-            <FaLinkedinIn />
-          </a>
-          <a href="https://wa.me/6287881019258" target="_blank" rel="noreferrer" title="WhatsApp">
-            <FaWhatsapp />
+    <header className="site-header">
+      <nav className="nav-container" aria-label="Main navigation">
+        <a className="brand" href="#profile" onClick={() => setOpen(false)}>
+          <span className="brand-mark">A</span>
+          <span>ALEX<span className="brand-muted">.DEV</span></span>
+        </a>
+        <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <div className={`nav-links ${open ? 'is-open' : ''}`}>
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+          <a className="nav-github" href="https://github.com/AlexCrosz" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <FiGithub /> GitHub
           </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

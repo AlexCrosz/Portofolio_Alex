@@ -1,30 +1,29 @@
-import React from 'react';
+import { FiCode, FiCpu, FiDatabase, FiLayers, FiPenTool } from 'react-icons/fi';
+
+const groups = [
+  { icon: <FiCode />, title: 'Programming & Development', items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'Java', 'Dart', 'C#', 'React', 'Laravel', 'Flutter'] },
+  { icon: <FiDatabase />, title: 'Data & Intelligent Systems', items: ['Data Processing', 'SQL', 'Scikit-learn', 'OpenCV', 'Machine Learning', 'Computer Vision'] },
+  { icon: <FiCpu />, title: 'IoT & Hardware', items: ['IoT Integration', 'Microcontrollers', 'Sensor Integration', 'System Monitoring', 'Basic Troubleshooting'] },
+  { icon: <FiLayers />, title: 'Tools & Workflow', items: ['Git', 'GitHub', 'Unity', 'Linux', 'Microsoft Word', 'Microsoft Excel', 'PowerPoint'] },
+  { icon: <FiPenTool />, title: 'Visual Communication', items: ['Canva – Intermediate', 'Presentation Design', 'Visual Documentation'] },
+];
 
 export default function Skills() {
   return (
-    <section id="skills" className="skills-section">
-      <h2>My Skills</h2>
+    <section id="skills" className="content-section section-shell skills-section">
+      <div className="section-heading">
+        <p className="section-index">02 / CAPABILITIES</p>
+        <h2>Tools of my <span>trade.</span></h2>
+        <p className="section-intro">A practical mix of software development, data, hardware, and visual communication skills.</p>
+      </div>
       <div className="skills-grid">
-        <div className="skill-category">
-          <h3>Technical Skills</h3>
-          <ul>
-            <li><span className="skill-name">Python</span><div className="bar"><div className="level" style={{ width: '90%' }}></div></div></li>
-            <li><span className="skill-name">JavaScript / TypeScript</span><div className="bar"><div className="level" style={{ width: '85%' }}></div></div></li>
-            <li><span className="skill-name">React</span><div className="bar"><div className="level" style={{ width: '80%' }}></div></div></li>
-            <li><span className="skill-name">Unity (C#)</span><div className="bar"><div className="level" style={{ width: '75%' }}></div></div></li>
-            <li><span className="skill-name">SQL / MongoDB</span><div className="bar"><div className="level" style={{ width: '70%' }}></div></div></li>
-          </ul>
-        </div>
-        <div className="skill-category">
-          <h3>Professional Skills</h3>
-          <ul>
-            <li><span className="skill-name">Problem Solving</span><div className="bar"><div className="level" style={{ width: '85%' }}></div></div></li>
-            <li><span className="skill-name">Teamwork</span><div className="bar"><div className="level" style={{ width: '80%' }}></div></div></li>
-            <li><span className="skill-name">Leadership</span><div className="bar"><div className="level" style={{ width: '75%' }}></div></div></li>
-            <li><span className="skill-name">Time Management</span><div className="bar"><div className="level" style={{ width: '80%' }}></div></div></li>
-            <li><span className="skill-name">Communication</span><div className="bar"><div className="level" style={{ width: '85%' }}></div></div></li>
-          </ul>
-        </div>
+        {groups.map((group) => (
+          <article className="skill-card" key={group.title}>
+            <div className="skill-card-icon">{group.icon}</div>
+            <h3>{group.title}</h3>
+            <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+          </article>
+        ))}
       </div>
     </section>
   );

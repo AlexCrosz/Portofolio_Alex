@@ -5,7 +5,7 @@ import Skills from './components/Skills';
 import Projects from './components/Project';
 import Contact from './components/Contact';
 
-function App() {
+export default function App() {
   return (
     <>
       <Navbar />
@@ -16,8 +16,10 @@ function App() {
         <Projects />
         <Contact />
       </main>
+      <footer className="site-footer">
+        <p>© {new Date().getFullYear()} Alexander Augustanata Palisungan. Built with React & TypeScript.</p>
+        <a href="#profile">Back to top ↑</a>
+      </footer>
     </>
   );
 }
-
-export default App;
